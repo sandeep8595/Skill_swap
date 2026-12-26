@@ -5,6 +5,7 @@ const router = require('../src/route/auth.route')
 const userRouter = require('../src/route/userRoutes')
 const swapRouter = require('../src/route/swapRequest')
 const messageRouter = require('../src/route/messageRoute');
+const connectDB = require('./db/db')
 
 const app = express();
 app.use(
@@ -19,8 +20,13 @@ app.use(
 );
 
 app.use(async (req, res, next) => {
-  await connectDB();
-  next();
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("DB connection error:", err.message);
+    return res.status(500).json({ message: "Database connection failed" });
+  }
 });
 
 app.use(express.json());
