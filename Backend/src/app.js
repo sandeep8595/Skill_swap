@@ -7,10 +7,16 @@ const swapRouter = require('../src/route/swapRequest')
 const messageRouter = require('../src/route/messageRoute');
 
 const app = express();
-app.use(cors({
-    origin: "http://localhost:5173", 
-    credentials: true                
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      process.env.FRONTEND_URL,
+      "https://skillswapfrontend-three.vercel.app",
+    ].filter(Boolean),
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(cookieParser())
