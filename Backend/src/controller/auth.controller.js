@@ -49,7 +49,8 @@ async function userRegister(req, res) {
 
         res.cookie("token", token, {
             httpOnly: true,
-            sameSite: "strict",
+            secure: true,
+            sameSite: "none",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         })
 
@@ -115,7 +116,8 @@ async function userLogin(req, res) {
 
         res.cookie("token", token, {
             httpOnly: true,
-            sameSite: "strict",
+            secure: true,
+            sameSite: "none",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         })
 
@@ -153,7 +155,8 @@ async function userLogOut(req, res) {
 
         res.clearCookie('token', {
             httpOnly: true,
-            sameSite: "strict"
+            secure: true,
+            sameSite: "none"
         })
 
         return res.status(200).json({
