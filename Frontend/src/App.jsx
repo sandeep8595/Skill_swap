@@ -1,0 +1,36 @@
+import React from 'react'
+import Home from './pages/Home'
+import {BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import Register from './pages/Register'
+import Login from './pages/Login'
+import Explore from './pages/Explore'
+import MySwaps from './pages/MySwap'
+import SessionChat from './pages/SessionChat'
+import Profile from './pages/Profile'
+import ProtectedRoute from './component/ProtectedRoute'
+
+const App = () => {
+  return <>
+
+  <div className='bg-slate-950' >
+
+    <Router>
+      <Routes>
+        <Route path='/' element={<Home/>} />
+        <Route path='/register' element={<Register/>} />
+        <Route path='/login' element={<Login/>} />
+        <Route path='/explore' element={<Explore/>} />
+        <Route path='/myswap' element={<MySwaps/>} />
+        <Route path='/chat/:swapId' element={<SessionChat/>} />
+        <Route path='/profile' element={<ProtectedRoute> <Profile/> </ProtectedRoute>} />
+        
+      </Routes>
+    </Router>
+
+  </div>
+  
+  
+  </>
+}
+
+export default App

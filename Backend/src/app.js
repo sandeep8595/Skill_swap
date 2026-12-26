@@ -1,0 +1,26 @@
+const cors = require('cors');
+const express = require('express');
+const cookieParser = require('cookie-parser')
+const router = require('../src/route/auth.route')
+const userRouter = require('../src/route/userRoutes')
+const swapRouter = require('../src/route/swapRequest')
+const messageRouter = require('../src/route/messageRoute');
+
+const app = express();
+app.use(cors({
+    origin: "http://localhost:5173", 
+    credentials: true                
+}));
+
+app.use(express.json());
+app.use(cookieParser())
+
+app.use('/api/auth', router)
+app.use('/api/user', userRouter)
+app.use('/api/swap', swapRouter)
+app.use('/api/message', messageRouter)
+
+
+
+
+module.exports = app;
