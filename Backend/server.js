@@ -8,6 +8,11 @@ app.get("/", (req, res) => {
   res.send("SkillSwap Backend is running!");
 });
 
-app.listen(process.env.PORT, () => {
-    console.log("Server running port on 3000")
-})
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
