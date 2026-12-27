@@ -12,38 +12,10 @@ import {
 import api from "../api/axios.js";
 
 // Temporary testing data (jab tak backend /users route connect na ho)
-const DUMMY_USERS = [
-  {
-    _id: "1",
-    name: "Peter Parker",
-    username: "peter_dev",
-    location: "Delhi",
-    skillsOffered: ["React", "Node.js", "JavaScript"],
-    skillsWanted: ["UI/UX Design", "Figma"],
-    bio: "Full-stack developer building MERN apps and open to weekend swaps.",
-  },
-  {
-    _id: "2",
-    name: "Sarah Khan",
-    username: "sarah_ui",
-    location: "Lucknow",
-    skillsOffered: ["UI/UX Design", "Figma", "CSS"],
-    skillsWanted: ["React", "Java"],
-    bio: "Product designer learning frontend development from scratch.",
-  },
-  {
-    _id: "3",
-    name: "Rohit Verma",
-    username: "rohit_java",
-    location: "Noida",
-    skillsOffered: ["Java", "DSA", "Spring Boot"],
-    skillsWanted: ["MongoDB", "Express.js"],
-    bio: "Preparing for placements and happy to help with DSA in Java.",
-  },
-];
+
 
 export default function Explore() {
-  const [users, setUsers] = useState(DUMMY_USERS);
+  const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
 
