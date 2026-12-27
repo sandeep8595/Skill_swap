@@ -15,20 +15,11 @@ import {
 import api from "../api/axios.js";
 
 // Temporary fallback data (jab tak backend GET /api/user/profile connect na ho)
-const DUMMY_PROFILE = {
-  _id: "me_1",
-  name: "Sandeep Gupta",
-  username: "sandeep_dev",
-  email: "sandeep@example.com",
-  location: "Lucknow",
-  bio: "Full-stack developer building MERN apps and practicing DSA in Java.",
-  skillsOffered: ["Java", "React", "Node.js"],
-  skillsWanted: ["UI/UX Design", "System Design"],
-};
+
 
 export default function Profile() {
   const navigate = useNavigate();
-  const [profile, setProfile] = useState(DUMMY_PROFILE);
+  const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -86,7 +77,7 @@ export default function Profile() {
     setSaving(true);
     try {
       // Apne backend route path/method (PUT ya PATCH) ke hisaab se adjust kar lena
-      const res = await api.put("/user/profile", payload);
+      const res = await api.patch("/user/profile", payload);
       const updated = res.data?.user || res.data?.userData || { ...profile, ...payload };
       setProfile(updated);
       setFeedback({ type: "success", text: "Profile successfully update ho gayi!" });
