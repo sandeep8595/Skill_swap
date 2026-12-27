@@ -34,9 +34,10 @@ const Navbar = () => {
                     {/* nav Item  */}
 
                     <ul className='flex gap-2 invisible sm:visible'>
-                        <li className='text-gray-400 text-sm hover:text-gray-200'><Link>MySwap</Link></li>
-                        <li className='text-gray-400 text-sm hover:text-gray-200' ><Link>Profile</Link></li>
-                        <li className='text-gray-400 text-sm hover:text-gray-200 ' ><Link>About us</Link></li>
+                        <li className='text-gray-400 text-sm hover:text-gray-200'><Link to={'/myswap'}>MySwap</Link></li>
+                        <li className='text-gray-400 text-sm hover:text-gray-200' ><Link to={'/profile'}>Profile</Link></li>
+                        <li className='text-gray-400 text-sm hover:text-gray-200 ' ><Link to={'/about'}
+                        >About us</Link></li>
 
                     </ul>
 
@@ -103,9 +104,9 @@ const Navbar = () => {
 
                         <div className="flex flex-col gap-3">
                             <ul className='flex flex-col items-center gap-2.5 mb-2'>
-                                <li className='text-gray-400 text-sm hover:text-gray-200'><Link to={"/myswap"}>MySwap</Link></li>
-                                <li className='text-gray-400 text-sm hover:text-gray-200' ><Link to={"/profile"}>Profile</Link></li>
-                                <li className='text-gray-400 text-sm hover:text-gray-200 ' ><Link to={""}>About us</Link></li>
+                                <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/myswap')}>Myswap</li>
+                                <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/myswap')}>Profile</li>
+                                <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/about')}>About us</li>
                             </ul>
                             <button
                                 type="button"

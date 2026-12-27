@@ -9,6 +9,7 @@ import SessionChat from './pages/SessionChat'
 import Profile from './pages/Profile'
 import ProtectedRoute from './component/ProtectedRoute'
 import Navbar from './component/Navbar'
+import AboutPage from './pages/AboutPage'
 
 const App = () => {
   return <>
@@ -25,6 +26,7 @@ const App = () => {
         <Route path='/myswap' element={<MySwaps/>} />
         <Route path='/chat/:swapId' element={<SessionChat/>} />
         <Route path='/profile' element={<ProtectedRoute> <Profile/> </ProtectedRoute>} />
+        <Route path='/about' element={<AboutPage/>} />
         
       </Routes>
     </Router>
