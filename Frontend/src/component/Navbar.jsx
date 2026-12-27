@@ -105,7 +105,7 @@ const Navbar = () => {
                         <div className="flex flex-col gap-3">
                             <ul className='flex flex-col items-center gap-2.5 mb-2'>
                                 <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/myswap')}>Myswap</li>
-                                <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/myswap')}>Profile</li>
+                                <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/profile')}>Profile</li>
                                 <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/about')}>About us</li>
                             </ul>
                             <button
