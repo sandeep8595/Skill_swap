@@ -6,10 +6,16 @@ import { ArrowLeftRight } from 'lucide-react'
 const HeroCard = () => {
     return <>
 
-        <div className="hero-section px-4 sm:px-6 lg:px-8 py-20 max-w-5xl w-full mx-auto flex  justify-between flex-col lg:flex-row  md:flex-row gap-10 lg:gap-12   ">
-            <div className="hero-dis text-center lg:text-left">
-                <h1 className='text-gray-100 font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight py-4'>Teach What You Know <br /> Learn <span className='bg-linear-to-t from-blue-400 to-purple-400 bg-clip-text text-transparent'>What You Love</span></h1>
-                <p className='text-gray-400 pb-4 max-w-lg mx-auto lg:mx-0 '>The peer-to-peer skill exchange platform. Trade your expertise for someone else's, collaborate, and grow together without spending a dime.</p>
+        <div className="hero-section px-4 sm:px-6 lg:px-8 py- max-w-5xl w-full mx-auto flex  justify-between flex-col lg:flex-row sm:py-4 md:py-6 lg:py-10  md:flex-row gap-10 lg:gap-12   ">
+
+
+            <div className=" flex flex-col justify-center items-center gap-3 md:justity-start md:items-start  ">
+                <div>
+                    <h1 className='text-gray-100 font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight  text-center md:text-start'>Teach What You Know Learn <span className='bg-linear-to-t from-blue-400 to-purple-400 bg-clip-text text-transparent'>What You Love</span></h1>
+                </div>
+                <div>
+                    <p className='text-gray-400 pb-4 max-w-lg mx-auto lg:mx-0 text-center md:text-start '>The peer-to-peer skill exchange platform. Trade your expertise for someone else's, collaborate, and grow together without spending a dime.</p>
+                </div>
                 <div className="flex gap-3 justify-center lg:justify-start">
                     <button className='hover:cursor-pointer text-gray-100 border-0 bg-sky-700 p-2 rounded-xl transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-95'>Start Swapping Free</button>
                     <button className='hover:cursor-pointer text-gray-200 border-gray-400 border p-2 rounded-xl transition-all duration-300 hover:bg-slate-800 hover:border-slate-400 hover:-translate-y-0.5'>Explore Skills</button>

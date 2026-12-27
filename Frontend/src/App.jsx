@@ -8,6 +8,7 @@ import MySwaps from './pages/MySwap'
 import SessionChat from './pages/SessionChat'
 import Profile from './pages/Profile'
 import ProtectedRoute from './component/ProtectedRoute'
+import Navbar from './component/Navbar'
 
 const App = () => {
   return <>
@@ -15,6 +16,7 @@ const App = () => {
   <div className='bg-slate-950' >
 
     <Router>
+      <Navbar/>
       <Routes>
         <Route path='/' element={<Home/>} />
         <Route path='/register' element={<Register/>} />

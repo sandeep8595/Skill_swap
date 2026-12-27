@@ -13,7 +13,7 @@ const Footer = () => {
             {/* main container */}
             <div className=' border-t border-b border-slate-800  p-4 '>
                 {/* footer List */}
-                <div className='grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4  '>
+                <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4  '>
                     {/* skill swap Info */}
                     <div className='flex flex-col gap-2'>
                         <div className='flex justity-center items-center'>
@@ -70,8 +70,9 @@ const Footer = () => {
 
 
             </div>
+
             {/* term and condition */}
-            <div className='flex justify-between mt-4 p-4 text-gray-400 flex-col md:flex-row gap-2'>
+            <div className='flex justify-center items-center sm:justify-between mt-4 p-4 text-gray-400 flex-col md:flex-row gap-2'>
                 <div className='flex items-center gap-1'>
                     <p> <span>< CircleLetterC className=' w-5 h-5'/></span></p>
                     <p className='text-sm'>2026 Skill Swap. All rights reserved.</p>
