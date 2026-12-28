@@ -10,9 +10,7 @@ async function sendMessage (req,res) {
         const userId = req.userId;
         const { swapId } = req.params;
         const { text } = req.body;
-       console.log("REQ BODY:", req.body);
-console.log("REQ PARAMS:", req.params);
-console.log("USER ID:", req.userId);
+       
 
         if (!text || text.trim() === "") {
             return res.status(400).json({
