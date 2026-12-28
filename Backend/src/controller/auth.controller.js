@@ -79,8 +79,6 @@ async function userLogin(req, res) {
     try {
         const { username, email, password } = req.body;
 
-        console.log("REQ BODY:", req.body);
-
         if ((!username && !email) || !password) {
             return res.status(400).json({
                 message: "Plese Enter username or email and password"

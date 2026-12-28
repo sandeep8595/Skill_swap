@@ -2,16 +2,29 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assests/image/logo.png';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, LogOut } from 'lucide-react';
+import api from '../api/axios'
 
 const Navbar = () => {
-    const { user } = useAuth();
+    const { user , setUser} = useAuth();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const handleNavigate = (path) => {
         setMenuOpen(false);
         navigate(path);
+    };
+
+    const handleLogout = async () => {
+        try {
+            await api.post("/auth/logout");
+        } catch (err) {
+            console.error("Logout error:", err);
+        } finally {
+            setUser(null);
+            setMenuOpen(false);
+            navigate("/login");
+        }
     };
 
     return (
@@ -43,24 +56,48 @@ const Navbar = () => {
 
                     {/* Right Side Buttons (Desktop) + Menu Icon (Mobile) */}
                     <ul className="flex items-center gap-3">
-                        <li className="hidden sm:block">
-                            <button
-                                type="button"
-                                className="cursor-pointer px-3 py-1.5 text-sm font-medium text-gray-300 transition hover:text-white"
-                                onClick={() => navigate('/login')}
-                            >
-                                Login
-                            </button>
-                        </li>
-                        <li className="hidden sm:block">
-                            <button
-                                type="button"
-                                className="cursor-pointer rounded-lg border-0 bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-1.5 text-sm font-medium text-white shadow-md shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-500 hover:to-purple-500 hover:shadow-lg hover:shadow-indigo-500/35 active:scale-95"
-                                onClick={() => navigate('/register')}
-                            >
-                                Sign Up
-                            </button>
-                        </li>
+
+                        {
+                            !user ? (
+                                <>
+                                    <li className="hidden sm:block">
+                                        <button
+                                            type="button"
+                                            className="cursor-pointer px-3 py-1.5 text-sm font-medium text-gray-300 transition hover:text-white"
+                                            onClick={() => navigate("/login")}
+                                        >
+                                            Login
+                                        </button>
+                                    </li>
+                                    <li className="hidden sm:block">
+                                        <button
+                                            type="button"
+                                            className="cursor-pointer rounded-lg border-0 bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-1.5 text-sm font-medium text-white shadow-md shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-500 hover:to-purple-500 active:scale-95"
+                                            onClick={() => navigate("/register")}
+                                        >
+                                            Sign Up
+                                        </button>
+                                    </li>
+                                </>
+                            ) : (
+                                <li className="hidden sm:block">
+                                    <button
+                                        type="button"
+                                        onClick={handleLogout}
+                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-1.5 text-sm font-medium text-red-300 transition hover:bg-red-500/20 hover:text-red-200 active:scale-95"
+                                    >
+                                        <LogOut className="h-4 w-4" />
+                                        Logout
+                                    </button>
+                                </li>
+                            )
+                        }
+
+
+
+
+
+                        {/* MenuBar Icon */}
                         <li className="sm:hidden">
                             <button
                                 type="button"
@@ -108,21 +145,36 @@ const Navbar = () => {
                                 <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/profile')}>Profile</li>
                                 <li className='text-gray-400 text-sm hover:text-gray-200 hover:cursor-pointer' onClick={() => handleNavigate('/about')}>About us</li>
                             </ul>
-                            <button
-                                type="button"
-                                onClick={() => handleNavigate('/login')}
-                                className="w-full cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-gray-200 transition hover:border-indigo-500 hover:bg-slate-800 hover:text-white"
-                            >
-                                Login
-                            </button>
 
-                            <button
-                                type="button"
-                                onClick={() => handleNavigate('/register')}
-                                className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-500/20 transition-all duration-300 hover:from-indigo-500 hover:to-purple-500 active:scale-95"
-                            >
-                                Sign Up
-                            </button>
+
+                            {!user ? (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleNavigate("/login")}
+                                        className="w-full cursor-pointer rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-gray-200 transition hover:border-indigo-500 hover:bg-slate-800 hover:text-white"
+                                    >
+                                        Login
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleNavigate("/register")}
+                                        className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-500/20 transition-all duration-300 hover:from-indigo-500 hover:to-purple-500 active:scale-95"
+                                    >
+                                        Sign Up
+                                    </button>
+                                </>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 transition hover:bg-red-500/20"
+                                >
+                                    <LogOut className="h-4 w-4" />
+                                    Logout
+                                </button>
+                            )}
+
                         </div>
                     </div>
                 </div>

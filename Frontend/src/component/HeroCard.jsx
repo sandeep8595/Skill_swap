@@ -2,8 +2,16 @@ import React from 'react'
 import image1 from '../assests/image/img1.png'
 import image2 from '../assests/image/img2.png'
 import { ArrowLeftRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 const HeroCard = () => {
+    const navigate = useNavigate()
+
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        navigate('/explore')
+    }
     return <>
 
         <div className="hero-section px-4 sm:px-6 lg:px-8 py- max-w-5xl w-full mx-auto flex  justify-between flex-col lg:flex-row sm:py-4 md:py-6 lg:py-10  md:flex-row gap-10 lg:gap-12   ">
@@ -18,7 +26,9 @@ const HeroCard = () => {
                 </div>
                 <div className="flex gap-3 justify-center lg:justify-start">
                     <button className='hover:cursor-pointer text-gray-100 border-0 bg-sky-700 p-2 rounded-xl transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-95'>Start Swapping Free</button>
-                    <button className='hover:cursor-pointer text-gray-200 border-gray-400 border p-2 rounded-xl transition-all duration-300 hover:bg-slate-800 hover:border-slate-400 hover:-translate-y-0.5'>Explore Skills</button>
+                    <button
+                    onClick={handleSubmit}
+                     className='hover:cursor-pointer text-gray-200 border-gray-400 border p-2 rounded-xl transition-all duration-300 hover:bg-slate-800 hover:border-slate-400 hover:-translate-y-0.5'>Explore Skills</button>
                 </div>
 
             </div>

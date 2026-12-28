@@ -12,29 +12,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import api from "../api/axios.js";
 
 // Temporary testing messages (jab tak backend /api/message connect na ho)
-const DUMMY_MESSAGES = [
-  {
-    _id: "m1",
-    sender: "partner",
-    senderName: "Peter Parker",
-    text: "Hi! Swap accept karne ke liye thanks. Aaj shaam 7 baje session rakhein?",
-    createdAt: "2026-12-22T14:10:00Z",
-  },
-  {
-    _id: "m2",
-    sender: "me",
-    senderName: "You",
-    text: "Haan bilkul! Main meeting link bhej dunga.",
-    createdAt: "2026-12-22T14:12:00Z",
-  },
-  {
-    _id: "m3",
-    sender: "partner",
-    senderName: "Peter Parker",
-    text: "https://meet.google.com/abc-defg-hij",
-    createdAt: "2026-12-22T14:15:00Z",
-  },
-];
+
 
 // Simple helper: message ke andar agar koi link hai toh use clickable bana dega
 function renderMessageText(text) {
@@ -72,7 +50,7 @@ function formatTime(isoString) {
 export default function SessionChat() {
   const { swapId } = useParams();
   const { user } = useAuth();
-  const [messages, setMessages] = useState(DUMMY_MESSAGES);
+  const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);

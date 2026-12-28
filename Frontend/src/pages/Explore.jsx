@@ -10,11 +10,15 @@ import {
   BookOpen,
 } from "lucide-react";
 import api from "../api/axios.js";
+import { useAuth } from "../context/AuthContext.jsx";
+import { useNavigate } from "react-router-dom";
 
 // Temporary testing data (jab tak backend /users route connect na ho)
 
 
 export default function Explore() {
+  const {user : currentUser} = useAuth()
+  const navigate = useNavigate()
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -59,6 +63,9 @@ export default function Explore() {
   });
 
   const openModal = (user, type) => {
+    if(!currentUser) {
+      navigate('/login')
+    }
     setSelectedUser(user);
     setRequestType(type);
     setSkillToOffer("");

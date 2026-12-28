@@ -13,43 +13,9 @@ import {
   BookOpen,
 } from "lucide-react";
 import api from "../api/axios.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 // Temporary testing data (jab tak backend /api/swap routes match na hon)
-const DUMMY_SWAPS = {
-  incoming: [
-    {
-      _id: "swap_101",
-      sender: { name: "Sarah Khan", username: "sarah_ui" },
-      type: "swap",
-      skillOffered: "Figma",
-      skillWanted: "React",
-      message: "Hi! Weekend par 1 hour Zoom session kar sakte hain?",
-      status: "pending",
-    },
-  ],
-  sent: [
-    {
-      _id: "swap_102",
-      receiver: { name: "Rohit Verma", username: "rohit_java" },
-      type: "learn",
-      skillOffered: "",
-      skillWanted: "DSA in Java",
-      message: "Bhai recursion aur DP mein thoda help chahiye tha.",
-      status: "pending",
-    },
-  ],
-  accepted: [
-    {
-      _id: "swap_103",
-      partner: { name: "Peter Parker", username: "peter_dev" },
-      type: "swap",
-      skillOffered: "Java",
-      skillWanted: "Node.js",
-      message: "Done! Shaam 7 baje milte hain.",
-      status: "accepted",
-    },
-  ],
-};
 
 const TABS = [
   { id: "incoming", label: "Incoming", icon: Inbox },
@@ -59,13 +25,15 @@ const TABS = [
 
 export default function MySwaps() {
   const [activeTab, setActiveTab] = useState("incoming");
-  const [swaps, setSwaps] = useState(DUMMY_SWAPS);
+  const [swaps, setSwaps] = useState([]);
   const [loading, setLoading] = useState(false);
   const [actionLoadingId, setActionLoadingId] = useState(null);
   const [feedback, setFeedback] = useState("");
+  const {user , loading : authLoading} = useAuth()
 
   useEffect(() => {
     const fetchSwaps = async () => {
+      if (authLoading || !user) return;
       setLoading(true);
       try {
         const res = await api.get("/swap/my-requests");
@@ -91,7 +59,7 @@ export default function MySwaps() {
       }
     };
     fetchSwaps();
-  }, []);
+  }, [user,authLoading]);
 
   const handleUpdateStatus = async (swapId, status) => {
     setActionLoadingId(swapId);

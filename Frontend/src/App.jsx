@@ -10,6 +10,7 @@ import Profile from './pages/Profile'
 import ProtectedRoute from './component/ProtectedRoute'
 import Navbar from './component/Navbar'
 import AboutPage from './pages/AboutPage'
+import NotFound from './pages/NotFound'
 
 const App = () => {
   return <>
@@ -23,10 +24,11 @@ const App = () => {
         <Route path='/register' element={<Register/>} />
         <Route path='/login' element={<Login/>} />
         <Route path='/explore' element={<Explore/>} />
-        <Route path='/myswap' element={<MySwaps/>} />
+        <Route path='/myswap' element={<ProtectedRoute> <MySwaps/> </ProtectedRoute>} />
         <Route path='/chat/:swapId' element={<SessionChat/>} />
         <Route path='/profile' element={<ProtectedRoute> <Profile/> </ProtectedRoute>} />
         <Route path='/about' element={<AboutPage/>} />
+        <Route path='*' element={<NotFound/>} />
         
       </Routes>
     </Router>
