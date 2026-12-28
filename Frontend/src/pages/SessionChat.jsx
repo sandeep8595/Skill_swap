@@ -213,7 +213,6 @@ export default function SessionChat() {
                 typeof msg.sender === "object" ? msg.sender?._id : msg.sender;
 
               const currentUserId = user?._id || user?.id;
-              console.log("MSG:", msg.text, "| senderId:", senderId, "| currentUserId:", currentUserId);
               const isMe =
                 msg.sender === "me" ||
                 (senderId && currentUserId && String(senderId) === String(currentUserId));
