@@ -3,15 +3,29 @@ import image1 from '../assests/image/img1.png'
 import image2 from '../assests/image/img2.png'
 import { ArrowLeftRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
+
 
 const HeroCard = () => {
+    const {user} = useAuth()
     const navigate = useNavigate()
+
+    const handleRegister = (e) => {
+        e.preventDefault()
+        if(!user) {
+            navigate('/register')
+        }else{
+            navigate('/explore')
+        }
+    }
 
 
     const handleSubmit = (e) => {
         e.preventDefault();
         navigate('/explore')
     }
+
     return <>
 
         <div className="hero-section px-4 sm:px-6 lg:px-8 py- max-w-5xl w-full mx-auto flex  justify-between flex-col lg:flex-row sm:py-4 md:py-6 lg:py-10  md:flex-row gap-10 lg:gap-12   ">
@@ -25,7 +39,9 @@ const HeroCard = () => {
                     <p className='text-gray-400 pb-4 max-w-lg mx-auto lg:mx-0 text-center md:text-start '>The peer-to-peer skill exchange platform. Trade your expertise for someone else's, collaborate, and grow together without spending a dime.</p>
                 </div>
                 <div className="flex gap-3 justify-center lg:justify-start">
-                    <button className='hover:cursor-pointer text-gray-100 border-0 bg-sky-700 p-2 rounded-xl transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-95'>Start Swapping Free</button>
+                    <button
+                    onClick={handleRegister}
+                     className='hover:cursor-pointer text-gray-100 border-0 bg-sky-700 p-2 rounded-xl transition-all duration-300 hover:bg-indigo-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-95'>Start Swapping Free</button>
                     <button
                     onClick={handleSubmit}
                      className='hover:cursor-pointer text-gray-200 border-gray-400 border p-2 rounded-xl transition-all duration-300 hover:bg-slate-800 hover:border-slate-400 hover:-translate-y-0.5'>Explore Skills</button>
@@ -59,7 +75,7 @@ const HeroCard = () => {
                     </div>
 
                     <div className=''>
-                        <p className='text-xs text-gray-200 outline outline-gray-600 rounded-2xl  px-3 py-1 mt-2 transition-all duration-300 border border-slate-600 hover:border-indigo-400 hover:bg-indigo-500/20 hover:text-white cursor-pointer'> Join Zoom Sesson</p>
+                        <p className='text-xs text-gray-200 outline outline-gray-600 rounded-2xl  px-3 py-1 mt-2 transition-all duration-300 border border-slate-600  '> Join Meet Sesson</p>
 
                     </div>
 

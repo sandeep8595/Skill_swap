@@ -11,6 +11,8 @@ import ProtectedRoute from './component/ProtectedRoute'
 import Navbar from './component/Navbar'
 import AboutPage from './pages/AboutPage'
 import NotFound from './pages/NotFound'
+import MeetSetup from './pages/MeetSetup'
+import HelpCenter from './pages/HelpCenter'
 
 const App = () => {
   return <>
@@ -28,6 +30,8 @@ const App = () => {
         <Route path='/chat/:swapId' element={<SessionChat/>} />
         <Route path='/profile' element={<ProtectedRoute> <Profile/> </ProtectedRoute>} />
         <Route path='/about' element={<AboutPage/>} />
+        <Route path='/setup' element={<MeetSetup/>} />
+        <Route path='/help-center' element={<HelpCenter/>} />
         <Route path='*' element={<NotFound/>} />
         
       </Routes>

@@ -63,24 +63,53 @@ export default function SessionChat() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Backend se purane messages fetch karne ke liye
+  
+  // Backend se messages fetch + har 2.5 second mein auto-refresh (polling)
   useEffect(() => {
-    const fetchMessages = async () => {
-      if (!swapId) return;
-      setLoading(true);
+    if (!swapId) return;
+
+    let isMounted = true;
+
+    const fetchMessages = async (isFirstLoad = false) => {
+      if (isFirstLoad) setLoading(true);
       try {
-        // Apne backend messageRoute.js ke path ke hisaab se adjust kar lena
         const res = await api.get(`/message/${swapId}`);
-        if (res.data?.messages) {
-          setMessages(res.data.messages);
+        const incoming = res.data?.messages;
+
+        if (isMounted && Array.isArray(incoming)) {
+          setMessages((prev) => {
+            // Agar koi naya message nahi aaya, toh state update mat karo
+            // (isse page baar-baar bottom par scroll nahi hoga aur flicker nahi hoga)
+            const lastPrevId = prev[prev.length - 1]?._id;
+            const lastNextId = incoming[incoming.length - 1]?._id;
+            if (prev.length === incoming.length && lastPrevId === lastNextId) {
+              return prev;
+            }
+            return incoming;
+          });
         }
       } catch (err) {
-        console.log("Using dummy messages until /api/message endpoint is ready");
+        if (isFirstLoad) {
+          console.log("Error fetching messages:", err);
+        }
       } finally {
-        setLoading(false);
+        if (isFirstLoad && isMounted) setLoading(false);
       }
     };
-    fetchMessages();
+
+    // 1. Page khulte hi pehli baar loader ke saath fetch karo
+    fetchMessages(true);
+
+    // 2. Har 2.5 second mein background mein check karo (bina loader ke)
+    const interval = setInterval(() => {
+      fetchMessages(false);
+    }, 2500);
+
+    // 3. Page band hone ya swapId badalne par interval rok do
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [swapId]);
 
   const handleSend = async (e) => {
@@ -179,7 +208,7 @@ export default function SessionChat() {
             </div>
           ) : (
             messages.map((msg) => {
-              
+
               const senderId =
                 typeof msg.sender === "object" ? msg.sender?._id : msg.sender;
 
