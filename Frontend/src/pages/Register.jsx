@@ -47,8 +47,11 @@ export default function Register() {
     setLoading(true);
     try {
       const res = await api.post("/auth/register", payload);
-      if (res.data?.user) {
-        setUser(res.data.user);
+      
+
+      const registeredUser = res.data?.user || res.data?.userData;
+      if (registeredUser) {
+        setUser(registeredUser);
       }
       navigate("/explore");
     } catch (err) {
@@ -98,7 +101,7 @@ export default function Register() {
               />
             </div>
           </div>
-            {/* Username */}
+          {/* Username */}
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">Username</label>
             <div className="relative">

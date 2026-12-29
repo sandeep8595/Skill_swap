@@ -86,14 +86,14 @@ export default function Explore() {
 
     const payload = {
       receiver: selectedUser._id,
-      type: requestType,
+      requestType: requestType,
       skillOffered: requestType === "swap" ? skillToOffer.trim() : "",
       skillRequested: skillToLearn.trim(),
       message: message.trim(),
     };
 
     try {
-      console.log("paylosd", payload)
+      
       await api.post("/swap/send", payload);
       setFeedback("Request bhej di gayi! My Swaps mein track kar sakte ho.");
       setTimeout(() => closeModal(), 1200);
