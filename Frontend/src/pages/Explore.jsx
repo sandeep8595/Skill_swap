@@ -52,7 +52,14 @@ export default function Explore() {
   }, []);
 
   // Search filter (name, username, ya skills ke basis par)
+  const currentUserId = currentUser?._id || currentUser?.id;
+
   const filteredUsers = users.filter((u) => {
+
+    if (currentUserId && String(u._id) === String(currentUserId)) {
+      return false;
+    }
+    
     const q = search.toLowerCase().trim();
     if (!q) return true;
     const inName = u.name?.toLowerCase().includes(q);
